@@ -89,3 +89,39 @@ sha256: `9f3a4ea13ec8a41d3e39a65a2f16c26da90536ab6bd5c3eca747c4b223aef8a3`
 したがって新規性の主張は現象その物にはありません。主張は、それを説明し、分野を越えて運ぶための記法と配管（点ではなく辺を主役に書く形）の側にあります。
 
 証明済みの事実（上記の恒等式）と、研究上の主張（記法と配管の有用性）は分けて読んでください。後者は数値実験と実物で少しずつ確かめている段階です。
+
+## rankop_log.py（対数空間版）
+
+`rankop_log.py` は同じ rank-1 作用素 T = alpha * u v^T を対数空間で
+追う版です（numpy 依存）。冪 T^n の作用とノルムを、溢れ・潰れを
+避けて log のまま持ち、死判定（alpha = 0、または n >= 2 で
+v^T u = 0）を明示します。`rankop.py` の Link 版（標準ライブラリー
+のみ、対そのものを持つ）と API は別で、置き換えではなく並置です。
+
+```python
+import numpy as np
+from rankop_log import Op, apply_to_vector
+
+u = np.array([1.0, 0.0])
+v = np.array([0.0, 1.0])
+op = Op.from_uv(2.0, u, v)
+apply_to_vector(op, u, v, np.array([3.0, 4.0]))  # [8. 0.]
+op.power(2).is_dead()                              # True（冪零）
+```
+
+テスト：
+
+```sh
+python3 test/test_rankop_log.py
+```
+
+## bowtie2.lnk（応用）
+
+`bowtie2.lnk`（367バイト）は、LNK バイナリの応用として置く単一
+ファイルです。完全一致 seed アライメント核で、1行目が read
+（最大8塩基）、2行目以降が参照セグメント。read を含むセグメントが
+ポート2へ出ます。`rankop.blnk` と同じく、必要な部品と骨を単一
+ファイルに含み、汎用ドライバとのプロセス通信で動きます。ドライバと
+ソースはこのリポジトリには含まれません。
+
+sha256: `f193d841790da9f31a7c8ba19f61264e40737fd6817f6ff864f241d975b3ba08`
