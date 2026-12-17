@@ -49,6 +49,30 @@ python3 test/test_rankop.py
 
 入出力の約束（パイロット範囲）：1桁の数を空白区切りで2行入力すると、内積を10進で出力します（最大8要素）。例：`1 2 3` と `4 5 6` で `032`。
 
+実行は汎用ドライバ `lnk-io-run` とのプロセス通信で行います（ドライバ自体はまだ配布していません）。出力はポート番号つきのバイト列で返ります。
+
+```sh
+printf '1 2 3\n4 5 6\n' | lnk-io-run rankop.blnk
+# 2 48
+# 2 51
+# 2 50
+# 2 10
+```
+
+Python から呼ぶ場合：
+
+```python
+import subprocess
+
+out = subprocess.run(
+    ["lnk-io-run", "rankop.blnk"],
+    input=b"1 2 3\n4 5 6\n",
+    capture_output=True,
+)
+result = bytes(int(line.split()[1]) for line in out.stdout.splitlines())
+print(result.decode())  # 032
+```
+
 sha256: `9f3a4ea13ec8a41d3e39a65a2f16c26da90536ab6bd5c3eca747c4b223aef8a3`
 
 ## 結果
