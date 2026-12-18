@@ -125,3 +125,20 @@ python3 test/test_rankop_log.py
 ソースはこのリポジトリには含まれません。
 
 sha256: `f193d841790da9f31a7c8ba19f61264e40737fd6817f6ff864f241d975b3ba08`
+
+実行例（汎用ドライバ `lnk-io-run`、出力はポート番号つきバイト列）：
+
+```sh
+printf 'ACGT\nTTTACGT\nGGGG\nACGA\nTTTT\n' | lnk-io-run bowtie2.lnk
+# 2 84
+# 2 84
+# 2 84
+# 2 65
+# 2 67
+# 2 71
+# 2 84
+# 2 10
+```
+
+ポート2のバイト列は `TTTACGT\n`。read `ACGT` を含む参照セグメント
+だけが出力され、部分一致の `ACGA` は出ません。
