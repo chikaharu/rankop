@@ -48,3 +48,11 @@ Boundary: P4/P5 and the zero in P2 are definitional in the mock.
 The value is the shape and the price tags (bytes, scan, duplicates),
 not evidence about a real system. Real data would need a real ledger
 of passed-over candidates and delivery failures.
+
+## Reproduce
+
+```bash
+bash test.sh
+```
+
+Notebook form: `mock_replies.ipynb` (Kaggle-ready).
